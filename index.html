@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Digital වෙසක් සුබපැතුම් ජෙනරේටරය</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Sinhala:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Noto Serif Sinhala', 'Poppins', sans-serif; background: radial-gradient(circle at center, #0d1b2a 0%, #010811 100%); color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; overflow-x: hidden; }
+        .background-glow { position: absolute; width: 250px; height: 250px; background: rgba(255, 183, 3, 0.12); filter: blur(80px); border-radius: 50%; z-index: -1; }
+        .container { background: rgba(13, 27, 42, 0.75); border: 1px solid rgba(255, 183, 3, 0.35); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); padding: 25px 20px; border-radius: 24px; box-shadow: 0 15px 35px rgba(0,0,0,0.6), 0 0 25px rgba(255, 183, 3, 0.15); text-align: center; max-width: 420px; width: 100%; }
+        .buddha-icon { font-size: 40px; margin-bottom: 10px; animation: float 3s ease-in-out infinite; display: inline-block; }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-8px); } 100% { transform: translateY(0px); } }
+        h1 { color: #ffb703; font-size: 22px; margin-bottom: 8px; font-weight: 700; text-shadow: 0 0 12px rgba(255, 183, 3, 0.5); }
+        p.subtitle { font-size: 13px; color: #b0c4de; margin-bottom: 25px; line-height: 1.4; }
+        .input-group { margin-bottom: 20px; }
+        input[type="text"] { width: 100%; padding: 14px 20px; font-family: 'Noto Serif Sinhala', sans-serif; font-size: 15px; border: 2px solid rgba(255, 183, 3, 0.3); border-radius: 50px; background: rgba(255, 255, 255, 0.04); color: #fff; outline: none; text-align: center; transition: all 0.3s ease; }
+        input[type="text"]:focus { border-color: #ffb703; box-shadow: 0 0 15px rgba(255, 183, 3, 0.4); background: rgba(255, 255, 255, 0.08); }
+        .btn { background: linear-gradient(45deg, #fb8500, #ffb703); color: #02040a; border: none; padding: 14px 30px; font-size: 15px; font-weight: bold; border-radius: 50px; cursor: pointer; width: 100%; transition: all 0.3s ease; box-shadow: 0 6px 18px rgba(251, 133, 0, 0.35); }
+        .btn:active { transform: scale(0.98); }
+        .card-output { display: none; margin-top: 25px; border: 2px solid #ffb703; padding: 22px 18px; border-radius: 18px; background: linear-gradient(135deg, #0a1128 0%, #102244 100%); position: relative; box-shadow: inset 0 0 25px rgba(255, 183, 3, 0.15); animation: fadeIn 0.6s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .card-title { color: #ffb703; font-size: 18px; margin-bottom: 12px; font-weight: 700; line-height: 1.4; }
+        .card-wish { font-size: 14px; line-height: 1.6; color: #e0e1dd; margin-bottom: 18px; }
+        .card-from { font-size: 16px; color: #ffb703; font-weight: 700; text-shadow: 0 0 8px rgba(255, 183, 3, 0.3); }
+        .share-section { display: none; margin-top: 15px; width: 100%; }
+        .btn-whatsapp { background: #25D366; color: white; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35); }
+        footer { margin-top: 25px; font-size: 11px; color: #5c6b73; letter-spacing: 0.5px; }
+    </style>
+</head>
+<body>
+    <div class="background-glow" style="top: 15%; left: 10%;"></div>
+    <div class="background-glow" style="bottom: 15%; right: 10%;"></div>
+    <div class="container">
+        <div class="buddha-icon">☸️</div>
+        <h1>වෙසක් සුබපැතුම් Generator</h1>
+        <p class="subtitle">ඔයාගේ නම ඇතුළත් කරලා පහසුවෙන්ම Digital වෙසක් කාඩ් එකක් හදාගන්න.</p>
+        <div class="input-group">
+            <input type="text" id="userName" placeholder="ඔයාගේ නම මෙතන ලියන්න..." autocomplete="off">
+        </div>
+        <button class="btn" onclick="generateCard()">සුබපැතුම් පත සාදන්න ✨</button>
+        <div class="card-output" id="cardOutput">
+            <div class="card-title">☸️ පින්බර වෙසක් මංගල්‍යයක් වේවා! ☸️</div>
+            <div class="card-wish">නොනිමෙන බුදු ගුණ සිසිලෙන් ඔබේ සිතත්, ගතත් සැනසී, මෙලොව පරලොව ජීවිතය ආලෝකමත් වන පින්බර වෙසක් මංගල්‍යයක් වේවා!</div>
+            <div class="card-from" id="generatedName"></div>
+        </div>
+        <div class="share-section" id="shareSection">
+            <button class="btn btn-whatsapp" onclick="shareOnWhatsApp()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.455L0 24zm6.735-3.157l.362.215c1.51.896 3.25 1.368 5.031 1.369 5.406 0 9.803-4.392 9.806-9.794.002-2.618-1.018-5.079-2.873-6.934C17.213 3.844 14.757 2.82 12.14 2.82c-5.411 0-9.815 4.397-9.819 9.802-.001 1.832.487 3.623 1.414 5.2l.236.398-.936 3.42 3.507-.92z"/></svg>
+                යාලුවන්ට WhatsApp යවන්න
+            </button>
+        </div>
+    </div>
+    <footer>Created with Mobile Setup</footer>
+    <script>
+        function generateCard() {
+            var name = document.getElementById("userName").value;
+            if (name.trim() === "") { alert("කරුණාකර ඔයාගේ නම ඇතුළත් කරන්න!"); return; }
+            document.getElementById("generatedName").innerHTML = "- grief සහ සුබ පතන, " + name + " -";
+            document.getElementById("cardOutput").style.display = "block";
+            document.getElementById("shareSection").style.display = "block";
+            setTimeout(function() { document.getElementById("cardOutput").scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 100);
+        }
+        function shareOnWhatsApp() {
+            var name = document.getElementById("userName").value;
+            var currentUrl = window.location.href;
+            var text = "*☸️ පින්බර වෙසක් මංගල්‍යයක් වේවා! ☸️*\n\nඔන්න *" + name + "* ඔයාට විශේෂ වෙසක් සුබපැතුමක් එවලා තියෙනවා. බලන්න මේ link එක click කරන්න: \n" + currentUrl;
+            var whatsappUrl = "https://api.whatsapp.com/whatsapp://send?text=" + encodeURIComponent(text);
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
