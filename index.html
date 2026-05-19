@@ -57,7 +57,7 @@
         function generateCard() {
             var name = document.getElementById("userName").value;
             if (name.trim() === "") { alert("කරුණාකර ඔයාගේ නම ඇතුළත් කරන්න!"); return; }
-            document.getElementById("generatedName").innerHTML = "- grief සහ සුබ පතන, " + name + " -";
+            document.getElementById("generatedName").innerHTML = "- එක සිතින් සුබ පතන, " + name + " -";
             document.getElementById("cardOutput").style.display = "block";
             document.getElementById("shareSection").style.display = "block";
             setTimeout(function() { document.getElementById("cardOutput").scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 100);
